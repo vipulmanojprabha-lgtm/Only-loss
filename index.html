@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no">
+<title>SPIDER APEX v11.5 · ALL REV EXCEPT L2 · NO SKIP</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800;900&family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Space+Grotesk:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg-dark:#07060d;--panel-bg:rgba(18,14,28,.88);--panel-border:rgba(255,255,255,.08);--accent-red:#ff2a5f;--accent-blue:#0088ff;--accent-cyan:#00f0ff;--accent-gold:#fbbf24;--accent-green:#10b981;--accent-purple:#a855f7;--txt-main:#f8fafc;--txt-muted:#94a3b8;--font-main:'Plus Jakarta Sans',sans-serif;--font-tech:'Orbitron',monospace;--font-mono:'Space Grotesk',monospace}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:var(--font-main);color:var(--txt-main);min-height:100vh;display:flex;justify-content:center;padding:16px 12px 48px;background:var(--bg-dark);background-image:radial-gradient(circle at 12% 10%,rgba(255,42,95,.18),transparent 38%),radial-gradient(circle at 88% 15%,rgba(0,136,255,.2),transparent 42%),radial-gradient(circle at 50% 90%,rgba(168,85,247,.16),transparent 50%);background-attachment:fixed}
+#mainApp{width:100%;max-width:480px;display:flex;flex-direction:column;gap:12px;animation:fadeIn .4s ease-out}
+@keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.top-header,.panel{background:var(--panel-bg);border:1px solid var(--panel-border);border-radius:18px;padding:14px 16px;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);box-shadow:0 16px 36px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.08);position:relative}
+.top-header{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:linear-gradient(135deg,rgba(255,42,95,.14),rgba(0,136,255,.14));border:1px solid rgba(255,42,95,.35)}
+.brand-wrapper{display:flex;align-items:center;gap:8px}
+.brand-icon{font-size:20px;filter:drop-shadow(0 0 8px var(--accent-red))}
+.brand-name{font-family:var(--font-tech);font-size:15px;font-weight:900;letter-spacing:1.5px;background:linear-gradient(135deg,#fff,var(--accent-cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
+.brand-ver{font-size:9px;font-weight:800;padding:2px 6px;border-radius:6px;background:rgba(0,240,255,.15);border:1px solid rgba(0,240,255,.4);color:var(--accent-cyan)}
+.mode-toggle{display:flex;gap:4px;background:rgba(0,0,0,.5);padding:3px;border-radius:12px;border:1px solid rgba(255,255,255,.08)}
+.mode-btn{padding:6px 12px;border-radius:9px;font-family:var(--font-tech);font-size:10px;font-weight:800;background:transparent;color:var(--txt-muted);border:0;cursor:pointer;transition:all .25s ease}
+.mode-btn.active{color:#fff;background:linear-gradient(135deg,var(--accent-red),var(--accent-blue));box-shadow:0 0 14px rgba(255,42,95,.45)}
+.timer-panel{display:flex;justify-content:space-between;align-items:center;padding:12px 18px}
+.period-box small{display:block;font-size:9px;font-weight:700;letter-spacing:1px;color:var(--txt-muted);text-transform:uppercase}
+.period-box span{font-family:var(--font-tech);font-size:15px;font-weight:800;color:#fff;letter-spacing:.5px}
+.timer-ring{position:relative;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(from -90deg,var(--accent-cyan) var(--progress,0deg),rgba(255,255,255,.08) var(--progress,0deg));box-shadow:0 0 16px rgba(0,240,255,.25);transition:background .15s ease}
+.timer-ring:before{content:'';position:absolute;inset:4px;border-radius:50%;background:#0d0b14}
+.timer-ring span{position:relative;font-family:var(--font-tech);font-size:18px;font-weight:900;color:#fff}
+.timer-ring.urgent{background:conic-gradient(from -90deg,var(--accent-red) var(--progress,0deg),rgba(255,255,255,.08) var(--progress,0deg));box-shadow:0 0 20px rgba(255,42,95,.5)}
+.timer-ring.urgent span{color:var(--accent-red)}
+.trend-strip-card{padding:12px 14px;background:linear-gradient(155deg,rgba(16,12,30,.92),rgba(8,6,16,.95))}
+.trend-strip-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-size:10px;font-weight:700;color:var(--txt-muted)}
+.trend-strip-header b{font-family:var(--font-tech);color:var(--accent-cyan);font-size:10.5px;letter-spacing:1px}
+.trend-strip-scroll{display:flex;gap:6px;overflow-x:auto;padding:4px 2px 8px;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.2) transparent}
+.trend-strip-scroll::-webkit-scrollbar{height:4px}
+.trend-strip-scroll::-webkit-scrollbar-thumb{background:rgba(255,255,255,.2);border-radius:4px}
+.trend-node{flex-shrink:0;display:flex;flex-direction:column;align-items:center;gap:3px;min-width:28px}
+.trend-node .dot{width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--font-tech);font-size:10px;font-weight:900;box-shadow:0 2px 8px rgba(0,0,0,.4)}
+.trend-node.B .dot{background:linear-gradient(135deg,#0284c7,#38bdf8);color:#fff;box-shadow:0 0 10px rgba(56,189,248,.45)}
+.trend-node.S .dot{background:linear-gradient(135deg,#e11d48,#f43f5e);color:#fff;box-shadow:0 0 10px rgba(244,63,94,.45)}
+.trend-node .num{font-family:var(--font-mono);font-size:9px;color:var(--txt-muted);font-weight:700}
+.trend-node.latest .dot{outline:2px solid #fff;outline-offset:1px;animation:pulseLatest 1.4s infinite}
+@keyframes pulseLatest{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+.number-trick-card{border:1px solid rgba(168,85,247,.4);background:linear-gradient(155deg,rgba(28,14,46,.95),rgba(11,8,20,.98));box-shadow:0 12px 34px rgba(168,85,247,.16);text-align:center}
+.section-title{font-family:var(--font-tech);font-size:12px;font-weight:800;letter-spacing:2px;margin-bottom:8px;color:var(--accent-cyan);display:flex;align-items:center;justify-content:center;gap:6px}
+.number-trick-meta{display:flex;justify-content:space-between;align-items:center;gap:6px;padding:6px 10px;background:rgba(0,0,0,.4);border-radius:10px;font-family:var(--font-mono);font-size:9.5px;font-weight:700;color:var(--txt-muted)}
+.number-trick-value{font-family:var(--font-tech);font-size:54px;font-weight:900;letter-spacing:3px;margin:10px 0 4px;line-height:1}
+.number-trick-value.BIG{color:#38bdf8;text-shadow:0 0 28px rgba(56,189,248,.65)}
+.number-trick-value.SMALL{color:#f43f5e;text-shadow:0 0 28px rgba(244,63,94,.65)}
+.signal-badges{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:8px 0}
+.badge-item{display:inline-flex;align-items:center;gap:4px;padding:4px 9px;border-radius:8px;font-size:9.5px;font-weight:800;letter-spacing:.5px}
+.badge-regime{background:rgba(0,240,255,.15);border:1px solid var(--accent-cyan);color:#67e8f9;font-family:var(--font-tech)}
+.badge-safe{background:rgba(16,185,129,.15);border:1px solid var(--accent-green);color:#6ee7b7}
+.badge-pattern{background:rgba(251,191,36,.15);border:1px solid var(--accent-gold);color:#fde047;font-family:var(--font-tech)}
+.badge-reverse{background:rgba(168,85,247,.22);border:1px solid var(--accent-purple);color:#e9d5ff;font-family:var(--font-tech)}
+
+.logic-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
+.logic-card{padding:10px 6px;border-radius:12px;background:rgba(0,0,0,.42);border:1px solid rgba(255,255,255,.08);display:flex;flex-direction:column;gap:4px;align-items:center;transition:all .25s ease}
+.logic-card.active{border-color:rgba(0,240,255,.45);background:rgba(0,240,255,.07);box-shadow:0 0 12px rgba(0,240,255,.12)}
+.logic-card.standby{opacity:.48;border-style:dashed}
+.logic-card small{font-family:var(--font-tech);font-size:8px;font-weight:800;letter-spacing:.5px;color:var(--txt-muted)}
+.logic-card b{font-family:var(--font-tech);font-size:14px;font-weight:900}
+.logic-card b.B{color:#38bdf8}
+.logic-card b.S{color:#f43f5e}
+.logic-card b.OFF{color:#94a3b8;font-size:10px}
+.logic-card span{font-family:var(--font-mono);font-size:8px;color:#cbd5e1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+
+.consensus-bar-wrap{margin:10px 0 6px}
+.consensus-meta{display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:9px;font-weight:700;color:var(--txt-muted);margin-bottom:4px}
+.consensus-meta .b-score{color:#38bdf8;font-weight:800}
+.consensus-meta .s-score{color:#f43f5e;font-weight:800}
+.consensus-bar{height:7px;background:rgba(255,255,255,.08);border-radius:99px;overflow:hidden;display:flex}
+.consensus-bar-b{height:100%;background:linear-gradient(90deg,#0284c7,#38bdf8);transition:width .35s ease}
+.consensus-bar-s{height:100%;background:linear-gradient(90deg,#f43f5e,#e11d48);transition:width .35s ease}
+
+.calc-steps{margin-top:10px;padding:10px 12px;background:rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.08);border-radius:10px;font-family:var(--font-mono);font-size:10px;line-height:1.65;color:#cbd5e1;text-align:left}
+.calc-steps .calc-line{margin:3px 0}
+.calc-steps strong{color:#fff}
+.calc-steps .pred{color:var(--accent-gold);font-weight:800}
+.calc-steps .agreement{color:var(--accent-green);font-weight:800}
+.status-line{font-size:10px;color:var(--txt-muted);text-align:center;margin-top:6px}
+
+.personal-stats-card{border:1px solid rgba(0,136,255,.25);background:linear-gradient(155deg,rgba(8,22,40,.95),rgba(9,10,24,.98))}
+.personal-stats-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:10px 0 14px}
+.personal-stat{padding:8px 4px;text-align:center;border-radius:12px;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.06);grid-column:span 2}
+.personal-stat.wide{grid-column:span 3;background:rgba(0,136,255,.08);border-color:rgba(0,136,255,.2)}
+.personal-stat small{display:block;font-size:8.5px;font-weight:700;color:var(--txt-muted);letter-spacing:.5px}
+.personal-stat b{display:block;font-family:var(--font-tech);font-size:17px;margin-top:3px}
+#personalWins{color:var(--accent-green)}#personalLosses{color:var(--accent-red)}#personalAccuracy{color:var(--accent-cyan)}#personalCurrentLevel{color:var(--accent-gold)}#personalHighestLevel{color:var(--accent-purple)}
+.clear-btn{width:100%;padding:8px;border-radius:10px;border:1px solid rgba(255,42,95,.4);background:rgba(255,42,95,.12);color:#ff9fb2;font-family:var(--font-mono);font-size:10px;font-weight:700;letter-spacing:1px;cursor:pointer;margin-bottom:10px;transition:all .2s}
+.clear-btn:active{transform:scale(.98);background:rgba(255,42,95,.25)}
+.personal-history-wrap{border:1px solid rgba(255,255,255,.07);border-radius:12px;overflow:hidden}
+.personal-history-table{width:100%;border-collapse:collapse;font-size:9.5px}
+.personal-history-table th{padding:8px 4px;background:rgba(0,0,0,.5);color:var(--txt-muted);font-weight:700;position:sticky;top:0;z-index:2}
+.personal-history-table td{padding:7px 4px;text-align:center;border-bottom:1px solid rgba(255,255,255,.04)}
+.personal-history-table .win{color:var(--accent-green);font-weight:800}
+.personal-history-table .loss{color:var(--accent-red);font-weight:800}
+.result-B{color:#38bdf8!important;font-weight:700}.result-S{color:#f43f5e!important;font-weight:700}
+.api-status{font-size:9px;font-weight:800;text-align:center;margin-top:10px}
+.api-status.ok{color:var(--accent-green)}.api-status.bad{color:var(--accent-red)}
+</style>
+</head>
+<body>
+<div id="mainApp">
+  <div class="top-header">
+    <div class="brand-wrapper">
+      <span class="brand-icon">⚡</span>
+      <span class="brand-name">SPIDER APEX</span>
+      <span class="brand-ver">v11.5</span>
+    </div>
+    <div class="mode-toggle">
+      <button class="mode-btn active" id="oneMinBtn" onclick="switchMode('1min')">1 MIN</button>
+      <button class="mode-btn" id="thirtySecBtn" onclick="switchMode('30sec')">30 SEC</button>
+    </div>
+  </div>
+
+  <div class="panel timer-panel">
+    <div class="period-box"><small>Target Period</small><span id="periodId">...</span></div>
+    <div class="timer-ring" id="timerRing"><span id="timer">--</span></div>
+  </div>
+
+  <div class="panel trend-strip-card">
+    <div class="trend-strip-header"><b>📈 LAST 20 DRAWS TREND STRIP</b><span id="trendSummary">SYNCING...</span></div>
+    <div class="trend-strip-scroll" id="trendStrip"></div>
+  </div>
+
+  <div class="panel number-trick-card">
+    <div class="section-title"><span>🎯 3-ENGINE DOMINANT · NO SKIP</span></div>
+    <div class="number-trick-meta">
+      <span id="numberTrickPeriod">NEXT: INITIALIZING</span>
+      <span id="numberTrickLevel">L1: L3 · L2+: 3-DOM · REV ALL EX L2</span>
+    </div>
+    <div id="numberTrickValue" class="number-trick-value BIG">BIG</div>
+    <div class="signal-badges" id="signalBadges">
+      <span class="badge-item badge-regime" id="regimeBadge">🎯 L1: LATEST-3 ONLY</span>
+      <span class="badge-item badge-safe" id="standardBadge">⚡ NO SKIP</span>
+      <span class="badge-item badge-reverse" id="reverseBadge">🔄 REV: ALL EX L2</span>
+      <span class="badge-item badge-pattern" id="patternBadge">PDF KEY: --</span>
+    </div>
+
+    <div class="logic-grid">
+      <div class="logic-card active" id="cardLogic1">
+        <small>1. LATEST 3 DOM</small>
+        <b id="valLogic1" class="B">--</b>
+        <span id="subLogic1">Waiting...</span>
+      </div>
+      <div class="logic-card standby" id="cardLogic2">
+        <small>2. LATEST 10 DOM</small>
+        <b id="valLogic2" class="OFF">L2+ ONLY</b>
+        <span id="subLogic2">Active from L2</span>
+      </div>
+      <div class="logic-card standby" id="cardLogic3">
+        <small>3. PDF CHART</small>
+        <b id="valLogic3" class="OFF">L2+ ONLY</b>
+        <span id="subLogic3">Active from L2</span>
+      </div>
+    </div>
+
+    <div class="consensus-bar-wrap">
+      <div class="consensus-meta">
+        <span class="b-score" id="barScoreB">BIG VOTES: 0</span>
+        <span id="barEntropy">NO SKIP · AUTO PICK</span>
+        <span class="s-score" id="barScoreS">SMALL VOTES: 0</span>
+      </div>
+      <div class="consensus-bar">
+        <div class="consensus-bar-b" id="barFillB" style="width:50%"></div>
+        <div class="consensus-bar-s" id="barFillS" style="width:50%"></div>
+      </div>
+    </div>
+
+    <div id="numberTrickCalc" class="calc-steps"></div>
+    <div id="numberTrickStatus" class="status-line">Reverse ON for all levels except Level 2 · Zero Skip (Auto-pick active).</div>
+  </div>
+
+  <div class="panel personal-stats-card">
+    <div class="section-title">📊 LEVEL MATRIX & HISTORY</div>
+    <div class="personal-stats-grid">
+      <div class="personal-stat"><small>WINS</small><b id="personalWins">0</b></div>
+      <div class="personal-stat"><small>LOSSES</small><b id="personalLosses">0</b></div>
+      <div class="personal-stat"><small>ACCURACY</small><b id="personalAccuracy">—</b></div>
+      <div class="personal-stat wide"><small>CURRENT LEVEL</small><b id="personalCurrentLevel">1</b></div>
+      <div class="personal-stat wide"><small>MAX LEVEL PEAK</small><b id="personalHighestLevel">1</b></div>
+    </div>
+    <button id="clearWinLossHistoryBtn" class="clear-btn" type="button" onclick="clearWinLossHistory()">🗑️ RESET STATS & LEVEL</button>
+    <div class="personal-history-wrap">
+      <table class="personal-history-table">
+        <thead><tr><th>#</th><th>PERIOD</th><th>SIGNAL</th><th>ACTUAL</th><th>RESULT</th><th>LVL</th></tr></thead>
+        <tbody id="personalHistoryBody"><tr><td colspan="6">Waiting for predictions…</td></tr></tbody>
+      </table>
+    </div>
+    <div id="apiStatus" class="api-status">API: CONNECTING...</div>
+  </div>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+let gameMode = '1min', pollHandle = null, latestRows = [], lastProcessedIssue = null, busy = false;
+const MAX_LEVEL = Infinity;
+
+const personalStats = {
+  wins: 0, losses: 0, currentLevel: 1, highestLevel: 1,
+  history: [], pending: null, seenIssues: []
+};
+
+/* ==================== 100-ENTRY PDF NUMBER CHART (00 - 99) ====================
+   Source: NSE_DEV_SYSTEM_HANG_07_12_2026.pdf (Charts 01 to 010)
+   Combines 2nd Latest Number + Latest Number -> "XY" -> 'B' or 'S'
+=============================================================================== */
+const PDF_NUMBER_CHART = {
+  "00":"B","01":"B","02":"S","03":"B","04":"B","05":"B","06":"B","07":"S","08":"S","09":"B",
+  "10":"B","11":"S","12":"S","13":"S","14":"S","15":"B","16":"B","17":"S","18":"S","19":"S",
+  "20":"S","21":"S","22":"S","23":"B","24":"B","25":"B","26":"S","27":"B","28":"S","29":"S",
+  "30":"S","31":"S","32":"B","33":"S","34":"B","35":"S","36":"B","37":"B","38":"S","39":"S",
+  "40":"B","41":"S","42":"B","43":"B","44":"B","45":"B","46":"S","47":"B","48":"B","49":"S",
+  "50":"S","51":"S","52":"S","53":"S","54":"B","55":"B","56":"S","57":"B","58":"S","59":"B",
+  "60":"B","61":"B","62":"S","63":"B","64":"B","65":"B","66":"B","67":"S","68":"B","69":"S",
+  "70":"B","71":"S","72":"S","73":"S","74":"B","75":"S","76":"S","77":"S","78":"B","79":"S",
+  "80":"S","81":"B","82":"B","83":"S","84":"S","85":"S","86":"B","87":"B","88":"B","89":"S",
+  "90":"B","91":"B","92":"S","93":"B","94":"B","95":"S","96":"S","97":"S","98":"S","99":"B"
+};
+
+/* ==================== REVERSE & NO-SKIP HELPERS ====================
+   - Reverse ON for all levels EXCEPT Level 2 (Level 1, 3, 4+ -> REVERSE)
+   - Zero SKIP: fallback picks 'B' or 'S' deterministically
+================================================================== */
+function isLevelReversed(level) {
+  return (Number(level) || 1) !== 2;
+}
+
+function flipSide(side) {
+  return side === 'B' ? 'S' : 'B';
+}
+
+function applyLevelReverse(side, level) {
+  const clean = side === 'S' ? 'S' : 'B';
+  return isLevelReversed(level) ? flipSide(clean) : clean;
+}
+
+function autoFallbackSide(seq, nums, level) {
+  const lastSide = seq.length ? seq[seq.length - 1] : null;
+  if (lastSide === 'B' || lastSide === 'S') return lastSide;
+  const lastNum = nums.length ? nums[nums.length - 1] : 0;
+  return (lastNum + (Number(level) || 1)) % 2 === 0 ? 'B' : 'S';
+}
+
+function pad2(n){ return String(n).padStart(2,'0'); }
+function sideOfNumber(n) { return Number(n) >= 5 ? 'B' : 'S'; }
+
+function lg_nextIssueId(issue) {
+  const m = String(issue ?? '').match(/^(.*?)(\d+)$/);
+  if (!m) return null;
+  try { return m[1] + (BigInt(m[2]) + 1n).toString().padStart(m[2].length, '0'); } catch(e) { return null; }
+}
+
+function getUTCPeriod() {
+  const n = new Date(), y = n.getUTCFullYear(), mo = pad2(n.getUTCMonth()+1), d = pad2(n.getUTCDate()), h = n.getUTCHours(), mi = n.getUTCMinutes();
+  if (gameMode === '1min') return `${y}${mo}${d}1000${String(10001 + h*60 + mi).padStart(5,'0')}`;
+  const total = h*3600 + mi*60 + n.getUTCSeconds();
+  return `${y}${mo}${d}1000${String(50001 + Math.floor(total/30)).padStart(5,'0')}`;
+}
+
+function getTargetPeriod() { return lg_nextIssueId(lastProcessedIssue) || getUTCPeriod(); }
+
+function issueGreater(a, b) {
+  const x = String(a ?? ''), y = String(b ?? '');
+  if (/^\d+$/.test(x) && /^\d+$/.test(y)) { try { return BigInt(x) > BigInt(y); } catch(e) {} }
+  return x.localeCompare(y, undefined, { numeric: true }) > 0;
+}
+
+function updateTimerAndPeriod() {
+  const sec = new Date().getUTCSeconds(), rem = gameMode === '30sec' ? 30 - (sec % 30) : 60 - sec, total = gameMode === '30sec' ? 30 : 60;
+  const progress = Math.min(360, ((total - rem) / total) * 360);
+  $('timerRing').style.setProperty('--progress', progress + 'deg');
+  $('timerRing').classList.toggle('urgent', rem <= 8);
+  $('timer').textContent = pad2(rem);
+  const currentTarget = getTargetPeriod();
+  $('periodId').textContent = currentTarget;
+  if (!personalStats.pending || personalStats.pending.issue !== currentTarget) renderPrediction();
+}
+
+/* ==================== LOGIC 1: LATEST 3 DOMINANT (NO SKIP) ==================== */
+function runLatest3Logic(seq, nums, level) {
+  const slice3 = seq.slice(-3);
+  if (slice3.length === 0) {
+    const pick = autoFallbackSide(seq, nums, level);
+    return { vote: pick, bCount: 0, sCount: 0, detail: `Auto pick ${pick === 'B' ? 'BIG' : 'SMALL'} (0 draws)` };
+  }
+  const bCount = slice3.filter(x => x === 'B').length;
+  const sCount = slice3.length - bCount;
+  let vote;
+  if (bCount > sCount) vote = 'B';
+  else if (sCount > bCount) vote = 'S';
+  else vote = slice3[slice3.length - 1];
+  return {
+    vote,
+    bCount,
+    sCount,
+    detail: `[${slice3.join('-')}] ${bCount}B/${sCount}S`
+  };
+}
+
+/* ==================== LOGIC 2: LATEST 10 DOMINANT (NO SKIP) ==================== */
+function runLatest10Logic(seq, nums, level) {
+  const slice10 = seq.slice(-10);
+  if (slice10.length === 0) {
+    const pick = autoFallbackSide(seq, nums, level);
+    return { vote: pick, bCount: 0, sCount: 0, detail: `Auto pick ${pick === 'B' ? 'BIG' : 'SMALL'} (0 draws)` };
+  }
+  const bCount = slice10.filter(x => x === 'B').length;
+  const sCount = slice10.length - bCount;
+  let vote;
+  if (bCount > sCount) vote = 'B';
+  else if (sCount > bCount) vote = 'S';
+  else vote = autoFallbackSide(seq, nums, level);
+  return {
+    vote,
+    bCount,
+    sCount,
+    detail: `${bCount}B vs ${sCount}S (${slice10.length}d)`
+  };
+}
+
+/* ==================== LOGIC 3: PDF NUMBER CHART (NO SKIP) ==================== */
+function runPdfChartLogic(numsChronological, seq, level) {
+  if (!Array.isArray(numsChronological) || numsChronological.length < 2) {
+    const pick = autoFallbackSide(seq, numsChronological || [], level);
+    return { vote: pick, key: '--', detail: `Auto pick ${pick === 'B' ? 'BIG' : 'SMALL'} (<2 nums)` };
+  }
+  const secondLatest = numsChronological[numsChronological.length - 2];
+  const latest = numsChronological[numsChronological.length - 1];
+  const key = `${secondLatest}${latest}`;
+  const chartVote = PDF_NUMBER_CHART[key];
+  const vote = (chartVote === 'B' || chartVote === 'S') ? chartVote : autoFallbackSide(seq, numsChronological, level);
+  return {
+    vote,
+    key,
+    secondLatest,
+    latest,
+    detail: `2nd(${secondLatest})+1st(${latest})=${key}`
+  };
+}
+
+/* ==================== MASTER PREDICTION CONTROLLER ====================
+   - Level 1: Latest-3 Dominant -> Reverse ON
+   - Level 2+: All 3 engines (L3, L10, PDF Chart) vote; dominant wins
+     (tie -> auto-pick); Level 2 -> Reverse OFF, Level 3+ -> Reverse ON
+====================================================================== */
+function computePrediction() {
+  const nums = latestRows.slice().reverse()
+    .map(r => Number(r.number)).filter(n => Number.isFinite(n) && n >= 0 && n <= 9);
+  const seq = nums.map(sideOfNumber);
+  const lvl = Number(personalStats.currentLevel) || 1;
+  const isLvl1 = lvl === 1;
+  const reversed = isLevelReversed(lvl);
+
+  const l1Res = runLatest3Logic(seq, nums, lvl);
+  const l2Res = isLvl1
+    ? { vote: 'OFF', bCount: 0, sCount: 0, detail: 'Active from Level 2' }
+    : runLatest10Logic(seq, nums, lvl);
+  const l3Res = isLvl1
+    ? { vote: 'OFF', key: '--', detail: 'Active from Level 2' }
+    : runPdfChartLogic(nums, seq, lvl);
+
+  let rawSide = 'B';
+  let bigVotes = 0;
+  let smallVotes = 0;
+  let reason = '';
+
+  if (isLvl1) {
+    rawSide = l1Res.vote;
+    bigVotes = rawSide === 'B' ? 1 : 0;
+    smallVotes = rawSide === 'S' ? 1 : 0;
+    reason = `L1 Latest-3 (${l1Res.detail})`;
+  } else {
+    const votes = [l1Res.vote, l2Res.vote, l3Res.vote];
+    bigVotes = votes.filter(v => v === 'B').length;
+    smallVotes = votes.filter(v => v === 'S').length;
+    if (bigVotes > smallVotes) {
+      rawSide = 'B';
+      reason = `L${lvl} BIG dominant (${bigVotes}B vs ${smallVotes}S)`;
+    } else if (smallVotes > bigVotes) {
+      rawSide = 'S';
+      reason = `L${lvl} SMALL dominant (${smallVotes}S vs ${bigVotes}B)`;
+    } else {
+      rawSide = autoFallbackSide(seq, nums, lvl);
+      reason = `L${lvl} Tie (${bigVotes}B/${smallVotes}S) → Auto ${rawSide === 'B' ? 'BIG' : 'SMALL'}`;
+    }
+  }
+
+  const final = applyLevelReverse(rawSide, lvl);
+
+  return {
+    lvl,
+    isLvl1,
+    reversed,
+    l1Res,
+    l2Res,
+    l3Res,
+    bigVotes,
+    smallVotes,
+    rawSide,
+    reason,
+    final
+  };
+}
+
+function renderTrendStrip(rows) {
+  const container = $('trendStrip');
+  if (!container) return;
+  let draws = [];
+  if (Array.isArray(rows) && rows.length > 0) draws = rows.slice(0, 20).slice().reverse();
+  if (draws.length === 0) {
+    $('trendSummary').textContent = 'INITIALIZING';
+    container.innerHTML = `<div style="font-size:10px;color:var(--txt-muted);padding:6px 0;">Awaiting live data...</div>`;
+    return;
+  }
+  const bigs = draws.filter(d => d.value === 'B').length;
+  $('trendSummary').textContent = `${draws.length} DRAWS · B:${bigs} | S:${draws.length - bigs}`;
+  container.innerHTML = draws.map((d, idx) => {
+    const isLatest = idx === draws.length - 1;
+    const num = (d.number !== undefined && d.number !== null) ? d.number : (d.value === 'B' ? '7' : '2');
+    return `<div class="trend-node ${d.value} ${isLatest ? 'latest' : ''}"><div class="dot">${d.value}</div><div class="num">${num}</div></div>`;
+  }).join('');
+  setTimeout(() => { container.scrollLeft = container.scrollWidth; }, 50);
+}
+
+function setLogicCardUI(cardId, valId, subId, vote, subText, isStandby) {
+  const card = $(cardId), val = $(valId), sub = $(subId);
+  card.classList.toggle('active', !isStandby);
+  card.classList.toggle('standby', isStandby);
+  if (isStandby) {
+    val.textContent = 'L2+ ONLY';
+    val.className = 'OFF';
+  } else {
+    val.textContent = vote === 'B' ? 'BIG' : 'SMALL';
+    val.className = vote === 'B' ? 'B' : 'S';
+  }
+  sub.textContent = subText;
+}
+
+function renderLockedPrediction(p) {
+  const lvl = Number(p.level) || 1;
+  const isLvl1 = lvl === 1;
+  const reversed = Boolean(p.reversed ?? isLevelReversed(lvl));
+  const rawSide = p.rawSide || p.pred;
+  const rawWord = rawSide === 'B' ? 'BIG' : 'SMALL';
+  const finalSide = p.pred === 'S' ? 'S' : 'B';
+  const finalWord = finalSide === 'B' ? 'BIG' : 'SMALL';
+
+  $('numberTrickPeriod').textContent = 'NEXT: ' + p.issue;
+  $('numberTrickLevel').textContent = isLvl1
+    ? `LVL ${lvl} · LATEST-3 · ${reversed ? 'REV ON' : 'REV OFF'}`
+    : `LVL ${lvl} · 3-DOM · ${reversed ? 'REV ON' : 'REV OFF'}`;
+  $('numberTrickValue').textContent = finalWord;
+  $('numberTrickValue').className = 'number-trick-value ' + finalWord;
+
+  const l1 = p.l1Res || { vote: 'B', detail: 'Waiting...' };
+  const l2 = p.l2Res || { vote: 'OFF', detail: 'Active from Level 2' };
+  const l3 = p.l3Res || { vote: 'OFF', key: '--', detail: 'Active from Level 2' };
+  const fmtVote = v => (v === 'B' || v === 'S') ? (v === 'B' ? 'BIG' : 'SMALL') : v;
+  const bVotes = Number(p.bigVotes) || 0;
+  const sVotes = Number(p.smallVotes) || 0;
+  const totVotes = bVotes + sVotes;
+
+  $('regimeBadge').textContent = isLvl1 ? '🎯 L1: LATEST-3 ONLY' : `⚡ L${lvl}: 3-ENGINE DOMINANT`;
+  $('standardBadge').textContent = reversed
+    ? `🔄 REV (${rawWord} → ${finalWord})`
+    : `✅ L2 DIRECT (${finalWord})`;
+  $('standardBadge').style.borderColor = reversed ? 'var(--accent-purple)' : 'var(--accent-green)';
+  $('standardBadge').style.color = reversed ? '#e9d5ff' : '#6ee7b7';
+  $('reverseBadge').textContent = reversed ? `🔄 L${lvl}: REVERSE ON` : '🛡️ L2: NO REVERSE';
+  $('patternBadge').textContent = `PDF KEY: ${isLvl1 ? 'STANDBY' : (l3.key || '--')}`;
+
+  setLogicCardUI('cardLogic1', 'valLogic1', 'subLogic1', l1.vote, l1.detail, false);
+  setLogicCardUI('cardLogic2', 'valLogic2', 'subLogic2', l2.vote, l2.detail, isLvl1);
+  setLogicCardUI('cardLogic3', 'valLogic3', 'subLogic3', l3.vote, l3.detail, isLvl1);
+
+  $('barScoreB').textContent = `BIG VOTES: ${bVotes}`;
+  $('barScoreS').textContent = `SMALL VOTES: ${sVotes}`;
+  $('barEntropy').textContent = reversed ? `REV ON (${rawWord}→${finalWord})` : `REV OFF (${finalWord})`;
+  $('barFillB').style.width = totVotes ? `${Math.round((bVotes / totVotes) * 100)}%` : '50%';
+  $('barFillS').style.width = totVotes ? `${Math.round((sVotes / totVotes) * 100)}%` : '50%';
+
+  if (isLvl1) {
+    $('numberTrickCalc').innerHTML = `
+      <div class="calc-line"><strong>ACTIVE LEVEL:</strong> <span class="pred">LEVEL 1 (LATEST-3 · REVERSE ON)</span></div>
+      <div class="calc-line"><strong>1. LATEST-3 DOMINANT:</strong> ${l1.detail} → <strong>${fmtVote(l1.vote)}</strong></div>
+      <div class="calc-line"><strong>2 & 3. L10 & PDF CHART:</strong> <span style="color:#94a3b8">STANDBY on Level 1 (Starts from Level 2)</span></div>
+      <div class="calc-line"><strong>REVERSE & FINAL:</strong> Base <strong>${rawWord}</strong> → <span class="pred">FINAL: ${finalWord} (Reversed)</span></div>`;
+  } else {
+    $('numberTrickCalc').innerHTML = `
+      <div class="calc-line"><strong>ACTIVE LEVEL:</strong> <span class="pred">LEVEL ${lvl} (3-ENGINE · ${reversed ? 'REVERSE ON' : 'NO REVERSE'})</span></div>
+      <div class="calc-line"><strong>1. LATEST-3 DOMINANT:</strong> ${l1.detail} → <strong>${fmtVote(l1.vote)}</strong></div>
+      <div class="calc-line"><strong>2. LATEST-10 DOMINANT:</strong> ${l2.detail} → <strong>${fmtVote(l2.vote)}</strong></div>
+      <div class="calc-line"><strong>3. PDF CHART [${l3.key || '--'}]:</strong> ${l3.detail} → <strong>${fmtVote(l3.vote)}</strong></div>
+      <div class="calc-line"><strong>DOMINANT & FINAL:</strong> ${p.reason || ''} · <span class="pred">${reversed ? `REV → ${finalWord}` : `DIRECT → ${finalWord}`}</span></div>`;
+  }
+
+  $('numberTrickStatus').textContent = `${p.reason || ''} · ${reversed ? `L${lvl} Reverse ON` : 'L2 No Reverse'} · Zero Skip.`;
+}
+
+function renderPrediction() {
+  const target = getTargetPeriod();
+  if (personalStats.pending && personalStats.pending.issue === target) {
+    renderLockedPrediction(personalStats.pending);
+    return;
+  }
+  const res = computePrediction();
+  personalStats.pending = {
+    issue: target,
+    pred: res.final,
+    rawSide: res.rawSide,
+    reversed: res.reversed,
+    isSkip: false,
+    bigVotes: res.bigVotes,
+    smallVotes: res.smallVotes,
+    reason: res.reason,
+    l1Res: res.l1Res,
+    l2Res: res.l2Res,
+    l3Res: res.l3Res,
+    level: res.lvl
+  };
+  renderLockedPrediction(personalStats.pending);
+}
+
+/* ==================== STORAGE ==================== */
+function statsKey() { return 'spider_panel_v11_5_rev_ex_l2_noskip_' + gameMode; }
+
+function loadStats() {
+  try {
+    const x = JSON.parse(localStorage.getItem(statsKey()) || 'null');
+    if (x) {
+      personalStats.history = Array.isArray(x.history) ? x.history : [];
+      personalStats.seenIssues = Array.isArray(x.seenIssues) ? x.seenIssues : [];
+      personalStats.wins = personalStats.history.filter(r => r.status === 'WIN').length;
+      personalStats.losses = personalStats.history.filter(r => r.status === 'LOSS').length;
+
+      let run = 0, peak = 1;
+      for (const r of personalStats.history) {
+        if (r.status === 'LOSS') { run++; if (MAX_LEVEL !== Infinity && run >= MAX_LEVEL) run = MAX_LEVEL - 1; peak = Math.max(peak, run + 1); }
+        else if (r.status === 'WIN') { run = 0; }
+      }
+      const savedLvl = Number(x.currentLevel) || 0;
+      personalStats.currentLevel = Math.min(MAX_LEVEL, Math.max(1, savedLvl || (run + 1)));
+      personalStats.highestLevel = Math.min(MAX_LEVEL, Math.max(1, Number(x.highestLevel) || peak, personalStats.currentLevel));
+    }
+  } catch(e) {}
+  renderStats();
+}
+
+function saveStats() {
+  try {
+    localStorage.setItem(statsKey(), JSON.stringify({
+      history: personalStats.history.slice(-200),
+      seenIssues: personalStats.seenIssues.slice(-300),
+      currentLevel: personalStats.currentLevel,
+      highestLevel: personalStats.highestLevel
+    }));
+  } catch(e) {}
+}
+
+function renderStats() {
+  $('personalWins').textContent = personalStats.wins;
+  $('personalLosses').textContent = personalStats.losses;
+  const total = personalStats.wins + personalStats.losses;
+  $('personalAccuracy').textContent = total ? Math.round((personalStats.wins / total) * 100) + '%' : '—';
+  $('personalCurrentLevel').textContent = personalStats.currentLevel;
+  $('personalHighestLevel').textContent = personalStats.highestLevel;
+
+  const body = $('personalHistoryBody');
+  body.innerHTML = personalStats.history.length
+    ? personalStats.history.slice().reverse().map((r, i) => {
+      const predSide = r.pred === 'S' ? 'S' : 'B';
+      const sigTxt = predSide === 'B' ? 'BIG' : 'SMALL';
+      const sigCls = predSide === 'B' ? 'result-B' : 'result-S';
+      const stCls = r.status === 'WIN' ? 'win' : 'loss';
+      const lvlNum = r.level || 1;
+      const revTag = isLevelReversed(lvlNum) ? ' 🔄' : '';
+      return `
+      <tr>
+        <td>${personalStats.history.length - i}</td>
+        <td>${r.issue.slice(-5)}</td>
+        <td class="${sigCls}">${sigTxt}${revTag}</td>
+        <td class="${r.actual === 'B' ? 'result-B' : 'result-S'}">${r.actual === 'B' ? 'BIG' : 'SMALL'} (${r.number})</td>
+        <td class="${stCls}">${r.status}</td>
+        <td>L${lvlNum}</td>
+      </tr>
+    `;
+    }).join('')
+    : '<tr><td colspan="6">No resolved rounds yet</td></tr>';
+}
+
+function clearWinLossHistory() {
+  try { localStorage.removeItem(statsKey()); } catch(e) {}
+  personalStats.wins = 0; personalStats.losses = 0;
+  personalStats.currentLevel = 1; personalStats.highestLevel = 1;
+  personalStats.history = []; personalStats.seenIssues = []; personalStats.pending = null;
+  renderStats(); renderPrediction();
+}
+
+function settlePrediction(r) {
+  const issue = String(r.issue);
+  if (personalStats.seenIssues.includes(issue)) return;
+  const p = personalStats.pending;
+  if (!p || p.issue !== issue) {
+    personalStats.seenIssues.push(issue);
+    personalStats.seenIssues = personalStats.seenIssues.slice(-300);
+    saveStats();
+    return;
+  }
+
+  const levelUsed = Number(p.level) || personalStats.currentLevel || 1;
+  const predSide = p.pred === 'S' ? 'S' : 'B';
+  const win = predSide === r.value;
+
+  personalStats.history.push({
+    issue, pred: predSide, actual: r.value, number: r.number,
+    status: win ? 'WIN' : 'LOSS', level: levelUsed
+  });
+  personalStats.seenIssues.push(issue);
+  personalStats.seenIssues = personalStats.seenIssues.slice(-300);
+  personalStats.pending = null;
+
+  if (win) {
+    personalStats.wins += 1;
+    personalStats.currentLevel = 1;
+  } else {
+    personalStats.losses += 1;
+    personalStats.currentLevel = Math.min(MAX_LEVEL, levelUsed + 1);
+  }
+  personalStats.highestLevel = Math.min(MAX_LEVEL, Math.max(personalStats.highestLevel, personalStats.currentLevel));
+
+  saveStats(); renderStats();
+}
+
+/* ==================== API ==================== */
+const API_ENDPOINTS = {
+  '1min': [
+    '/api/lottery/WinGo/WinGo_1M/GetHistoryIssuePage.json',
+    'https://draw.ar-lottery02.com/WinGo/WinGo_1M/GetHistoryIssuePage.json',
+    'https://draw.ar-lottery03.com/WinGo/WinGo_1M/GetHistoryIssuePage.json',
+    'https://draw.ar-lottery04.com/WinGo/WinGo_1M/GetHistoryIssuePage.json',
+    'https://draw.ar-lottery05.com/WinGo/WinGo_1M/GetHistoryIssuePage.json'
+  ],
+  '30sec': [
+    '/api/lottery/WinGo/WinGo_30S/GetHistoryIssuePage.json',
+    'https://draw.ar-lottery02.com/WinGo/WinGo_30S/GetHistoryIssuePage.json',
+    'https://draw.ar-lottery03.com/WinGo/WinGo_30S/GetHistoryIssuePage.json',
+    'https://draw.ar-lottery04.com/WinGo/WinGo_30S/GetHistoryIssuePage.json',
+    'https://draw.ar-lottery05.com/WinGo/WinGo_30S/GetHistoryIssuePage.json'
+  ]
+};
+
+function extractRows(payload) {
+  const found = [], seen = new Set();
+  function walk(n, d = 0) {
+    if (!n || typeof n !== 'object' || d > 9 || seen.has(n)) return;
+    seen.add(n);
+    if (Array.isArray(n)) { n.forEach(x => walk(x, d + 1)); return; }
+    const issue = n.issueNumber ?? n.issue_number ?? n.issue ?? n.period ?? n.periodNumber ?? n.issue_no ?? n.drawId;
+    const raw = n.number ?? n.resultNumber ?? n.result_number ?? n.result ?? n.openNumber ?? n.open_number ?? n.winNumber;
+    if (issue !== undefined && raw !== undefined) {
+      const m = String(raw).match(/(?:^|\D)([0-9])(?:\D|$)/);
+      if (m) {
+        const number = +m[1];
+        found.push({ issue: String(issue), number, value: number >= 5 ? 'B' : 'S' });
+      }
+    }
+    Object.values(n).forEach(v => walk(v, d + 1));
+  }
+  walk(payload);
+  return [...new Map(found.map(x => [x.issue, x])).values()].sort((a, b) => a.issue.localeCompare(b.issue, undefined, { numeric: true }));
+}
+
+let activeEndpointIndex = 0;
+async function fetchWithFallback() {
+  const endpoints = API_ENDPOINTS[gameMode] || [];
+  for (let a = 0; a < endpoints.length; a++) {
+    const idx = (activeEndpointIndex + a) % endpoints.length;
+    try {
+      const c = new AbortController(), t = setTimeout(() => c.abort(), 4000);
+      const res = await fetch(endpoints[idx] + (endpoints[idx].includes('?') ? '&' : '?') + 'ts=' + Date.now(), { cache: 'no-store', signal: c.signal });
+      clearTimeout(t);
+      if (res.ok) {
+        const rows = extractRows(await res.json());
+        if (rows.length) { activeEndpointIndex = idx; return rows; }
+      }
+    } catch(e) {}
+  }
+  return null;
+}
+
+async function pollAPI() {
+  if (busy) return;
+  busy = true;
+  try {
+    const rows = await fetchWithFallback();
+    if (rows && rows.length) {
+      const newestFirst = rows.slice().reverse();
+      if (lastProcessedIssue === null) lastProcessedIssue = rows[rows.length - 1].issue;
+      else {
+        const fresh = rows.filter(r => issueGreater(r.issue, lastProcessedIssue));
+        for (const r of fresh) { settlePrediction(r); lastProcessedIssue = r.issue; }
+      }
+      const hadNoRows = latestRows.length === 0;
+      latestRows = newestFirst;
+      if (hadNoRows && personalStats.pending) {
+        personalStats.pending = null;
+      }
+      $('apiStatus').textContent = 'API · REV ALL EX L2 · NO SKIP LIVE';
+      $('apiStatus').className = 'api-status ok';
+      renderTrendStrip(latestRows); renderPrediction();
+    } else {
+      $('apiStatus').textContent = 'API · WAITING FOR LIVE DATA';
+      $('apiStatus').className = 'api-status ok';
+      renderTrendStrip(latestRows); renderPrediction();
+    }
+  } catch(e) { console.error('pollAPI', e); }
+  finally { busy = false; }
+}
+
+function stopPolling() { if (pollHandle) clearInterval(pollHandle); pollHandle = null; }
+function startPolling() { pollAPI(); pollHandle = setInterval(pollAPI, 3500); }
+
+function switchMode(mode) {
+  if (mode === gameMode) return;
+  gameMode = mode;
+  latestRows = []; lastProcessedIssue = null; personalStats.pending = null;
+  loadStats();
+  $('oneMinBtn').classList.toggle('active', mode === '1min');
+  $('thirtySecBtn').classList.toggle('active', mode === '30sec');
+  renderTrendStrip(latestRows); renderPrediction();
+  stopPolling(); startPolling(); updateTimerAndPeriod();
+}
+
+loadStats();
+setInterval(updateTimerAndPeriod, 1000);
+updateTimerAndPeriod();
+renderTrendStrip(latestRows);
+renderPrediction();
+startPolling();
+</script>
+</body>
+</html>
